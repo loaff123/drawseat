@@ -1,5 +1,7 @@
 # DrawSeat
 
+[Try DrawSeat · 在线体验](https://loaff123.github.io/drawseat/)
+
 Two applicants list A, B and C in the same order. In this six-person example, their chance of receiving offers from the same program falls from **33.33% to 28.56%** when each program draws its own tie-break order. Multiplying the two applicants' individual probabilities and adding across programs would predict 46.33% and 41.60%. They compete for the same seats.
 
 DrawSeat lets a class or community group change one assumption at a time, count the joint outcomes of applicant-proposing deferred acceptance and replay a draw behind each result. All four cases are invented. The model makes no prediction about an actual admission.
