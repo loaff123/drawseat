@@ -1,0 +1,54 @@
+{
+  "seed": 713552,
+  "checks": 4602,
+  "profiles": 302,
+  "partial": 48,
+  "pairReplays": 1642,
+  "classes": [
+    12,
+    360,
+    120
+  ],
+  "same": [
+    {
+      "mode": "common",
+      "lower": "240",
+      "upper": "240",
+      "total": "720",
+      "independentNumerator": "240192",
+      "independentDenominator": "518400"
+    },
+    {
+      "mode": "separate",
+      "lower": "106617600",
+      "upper": "106617600",
+      "total": "373248000",
+      "independentNumerator": "57959987374080000",
+      "independentDenominator": "139314069504000000"
+    }
+  ],
+  "rankCounts": [
+    24,
+    8,
+    16
+  ],
+  "stress": [
+    {
+      "mode": "common",
+      "total": "479001600",
+      "rawNodes": 10000,
+      "rawKnown": 8484,
+      "compressedNodes": 6,
+      "represented": 7484400
+    },
+    {
+      "mode": "separate",
+      "total": "12078744213598964456884373878200091017216000000000000",
+      "rawNodes": 10000,
+      "rawKnown": 8484,
+      "compressedNodes": 6,
+      "represented": 7484400
+    }
+  ],
+  "invalidInputs": 22
+}

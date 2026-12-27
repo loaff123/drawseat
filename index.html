@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrawSeat · School choice lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div class="brand"><svg width="34" height="34" aria-hidden="true" viewBox="0 0 36 36"><path fill="#165c51" d="M1 2h14v14H1zm0 18h14v14H1zm19 0h14v14H20z"/><circle cx="27" cy="9" r="8" fill="#c64524"/></svg>DrawSeat</div>
+    <span class="kicker" data-z="入学分配实验室">School choice lab</span>
+    <button id="guide" data-z="原理">Method</button>
+    <button id="lang" class="outline" lang="zh-Hans">中文</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1 data-z="统一抽签，还是各自抽签？">One draw or many?</h1>
+    <p data-z="志愿和名额不变。比较统一抽签与各项目独立抽签，观察同优先级的录取结果如何变化。">Keep the same choices and seats. Compare a shared lottery with independent draws at each program to break priority ties.</p>
+  </div>
+  <div class="row tools">
+    <select id="example"></select>
+    <button class="solid" id="edit" data-z="编辑样例">Edit case</button>
+    <button id="upload" class="outline" data-z="导入">Import</button>
+    <input hidden id="file" type="file" accept=".json,application/json">
+    <span id="scope"></span>
+  </div>
+  <div id="notice" role="status"></div>
+  <div class="grid">
+    <section class="panel roster">
+      <div class="row title"><h2 data-z="志愿排序">Ranked choices</h2><span id="size"></span></div>
+      <div id="places"></div>
+      <div id="people"></div>
+      <p class="small" data-z="点击申请人查看结果。志愿按从左到右排列，数字代表优先级，越小越优先。">Select an applicant. Choices run left to right. Smaller priority numbers take precedence.</p>
+    </section>
+    <section class="panel compare">
+      <div class="row title">
+        <h2 data-z="录取概率">Offer probabilities</h2>
+        <select id="student"></select>
+      </div>
+      <div id="legend" class="row">
+        <span class="shared" data-z="统一抽签">Shared draw</span>
+        <span class="local" data-z="独立抽签">Separate draws</span>
+      </div>
+      <div id="histogram"></div>
+      <div id="status"></div>
+      <div class="pair">
+        <div class="row title">
+          <h3 id="pairtitle"></h3>
+          <select id="partner"></select>
+        </div>
+        <div id="together"></div>
+        <p class="small" id="pairnote"></p>
+      </div>
+      <details id="counts">
+        <summary data-z="查看抽签计数和未决部分">Lottery counts &amp; unresolved mass</summary>
+        <div id="raw"></div>
+      </details>
+    </section>
+  </div>
+  <section class="panel replay">
+    <div class="row title">
+      <h2 data-z="回放一组录取结果">Replay an assignment</h2>
+      <div class="row">
+        <select id="mode"><option value="common" data-z="统一抽签">Shared draw</option><option value="separate" data-z="独立抽签">Separate draws</option></select>
+        <button class="solid" id="download" data-z="导出 JSON">Export JSON</button>
+      </div>
+    </div>
+    <p class="small" data-z="选择一种最终分配，看一组能产生它的抽签顺序。只列出已确定的分配。导出文件包含当前规则的全部已确定结果。">Choose a final assignment to see one set of draws that produces it. Only resolved outcomes are listed. Export saves all resolved outcomes for the selected rule.</p>
+    <div id="empty" hidden data-z="尚无已确定的结果。可尝试减少申请人数。">No resolved assignments yet. Try a smaller case.</div>
+    <div id="walk">
+      <div class="row picker">
+        <select id="scenario"></select>
+        <span id="mass"></span>
+      </div>
+      <div id="final"></div>
+      <div class="flow">
+        <div>
+          <h3 data-z="抽签顺序 · 从优到次">Draw order · first to last</h3>
+          <div id="orders"></div>
+        </div>
+        <div class="trace">
+          <h3 data-z="按顺序申请">Proposals in order</h3>
+          <div class="row controls">
+            <button class="outline" id="prev">←</button>
+            <span id="number"></span>
+            <button class="outline" id="next">→</button>
+            <input id="step" type="range" min="0">
+          </div>
+          <div id="event" aria-live="polite"></div>
+          <div id="held"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer data-z="仅供教学。请使用虚构数据。所有运算均在浏览器内完成。这里没有家庭联动规则，结果不能预测真实招生。">Teaching model only. Use invented cases. Calculations stay in your browser. No linked family applications or predictions of actual admissions.</footer>
+</main>
+<dialog id="method" aria-labelledby="methodtitle">
+  <h2 id="methodtitle" data-z="录取规则">How offers work</h2>
+  <p data-z="所有申请人按志愿顺序申请。各项目暂留优先级最高者，超额时拒绝排名最后者。被拒者继续申请下一志愿，不考虑未填报的项目。没有可申请的志愿时，暂留转为最终结果。">Applicants propose in preference order. Each program holds its highest-priority applicants up to capacity. A rejected applicant tries the next choice. Unlisted programs are skipped. When no more applications are possible, the holds become final.</p>
+  <p data-z="同优先级内按随机顺序决定先后。统一抽签时所有项目共用一个顺序，独立抽签时各项目各抽一次。每种排列等可能，整个过程沿用原顺序。">Ties within a priority tier use a random order. Programs share one order or draw independently. All permutations are equally likely. Each draw stays fixed during the match.</p>
+  <p data-z="按产生每种分配的抽签组合数计权。条纹表示搜索未完成时的可能范围。区间端点向外取整，单一百分比为四舍五入近似。均未录取不计入同一项目。可导入导出报告或包含 choices（项目从 0 编号）、seats 和 tiers 的 JSON 配置。请使用虚构数据。">Assignments are weighted by how many draws produce them. Stripes show possible additional probability when a search stops early. Interval endpoints round outward. Single percentages round to the nearest tenth. Two unmatched applicants do not count as together. Import accepts an exported report or a profile with choices (zero-based program numbers), seats and tiers. Use invented data.</p>
+  <p data-z="9 人起，志愿和所有优先级都相同的人可互换。整组概率计入所有等可能的互换分配，回放仅展示一例。">For 9 or more applicants, identical lists and priority tiers make applicants interchangeable. A group probability covers all equally likely assignments in that group. Replay shows one representative.</p>
+  <form method="dialog"><button class="solid" data-z="关闭">Close</button></form>
+</dialog>
+<dialog id="editor" aria-labelledby="edittitle">
+  <h2 id="edittitle" data-z="编辑样例">Edit case</h2>
+  <p class="small" data-z="只使用虚构数据。每次保存都会重新计算两种规则。">Use invented data only. Saving recalculates both rules.</p>
+  <form id="form">
+    <label for="choices" data-z="志愿 · 每人一行">Choices · one applicant per line</label>
+    <p id="chint" data-z="2–12 人，从 1 号开始。用项目字母排序，例如 BAC。无志愿写 -。">2–12 applicants, starting with #1. Rank program letters, e.g. BAC. Use - for no choices.</p>
+    <textarea id="choices" rows="6" aria-describedby="chint" maxlength="350" spellcheck="false"></textarea>
+    <label for="seats" data-z="名额 · 按 A 到 F 的顺序">Seats · programs A through F in order</label>
+    <p id="shint" data-z="1–6 个项目。每项 0–12 个名额，用空格分隔。">1–6 programs. Enter 0–12 seats each, separated by spaces.</p>
+    <input id="seats" aria-describedby="shint" maxlength="30">
+    <label for="tiers" data-z="优先级 · 每个项目一行">Priority tiers · one program per line</label>
+    <p id="thint" data-z="每行按申请人编号输入 0–9，每人一位数。数字越小越优先。留空则所有人同级。">One digit per applicant in number order, 0–9, lowest wins. Leave the entire box blank for equal priority.</p>
+    <textarea id="tiers" aria-describedby="thint" rows="3" maxlength="300" spellcheck="false"></textarea>
+    <label for="limit" data-z="每种规则的搜索上限">Search limit per rule</label>
+    <p id="lhint" data-z="1–10000 个节点。尝试 5 个节点可观察搜索提前停止时的结果。">1–10,000 search nodes. Try 5 to explore early stopping.</p>
+    <input id="limit" type="number" required min="1" max="10000" step="1" value="10000" aria-describedby="lhint">
+    <div id="error" role="alert"></div>
+    <div class="row">
+      <button id="apply" class="solid" data-z="计算">Calculate</button>
+      <button type="button" id="cancel" data-z="取消">Cancel</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

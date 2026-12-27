@@ -1,0 +1,135 @@
+{
+  "node": "v24.22.3",
+  "os": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "peakKiB": 133844,
+  "seed": 243907,
+  "lateTiers": {
+    "families": 8484,
+    "knownAssignments": 33936,
+    "unresolvedFraction": 0.9954657687991022
+  },
+  "samples": [
+    {
+      "mode": "common",
+      "hits": [
+        6695,
+        6855,
+        6655
+      ],
+      "trials": 20000,
+      "absoluteError": [
+        0.0014166666666666772,
+        0.009416666666666684,
+        0.0005833333333333246
+      ]
+    },
+    {
+      "mode": "separate",
+      "hits": [
+        5679,
+        5637,
+        5705
+      ],
+      "trials": 20000,
+      "absoluteError": [
+        0.0016981481481481708,
+        0.0037981481481481616,
+        0.0003981481481481475
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "name": "common tiny brute",
+      "runs": 500,
+      "meanMs": 0.0252,
+      "maxMs": 0.8362
+    },
+    {
+      "name": "common tiny solver",
+      "runs": 500,
+      "meanMs": 0.0409,
+      "maxMs": 1.2319
+    },
+    {
+      "name": "common six solver",
+      "runs": 3,
+      "meanMs": 0.736,
+      "maxMs": 1.5339
+    },
+    {
+      "name": "common six reference",
+      "runs": 3,
+      "meanMs": 3.2428,
+      "maxMs": 3.7567
+    },
+    {
+      "name": "common six sample",
+      "runs": 3,
+      "meanMs": 45.7174,
+      "maxMs": 51.0963
+    },
+    {
+      "name": "common twelve plain",
+      "runs": 1,
+      "meanMs": 238.346,
+      "maxMs": 238.346
+    },
+    {
+      "name": "common twelve grouped",
+      "runs": 1,
+      "meanMs": 0.7884,
+      "maxMs": 0.7884
+    },
+    {
+      "name": "separate tiny brute",
+      "runs": 500,
+      "meanMs": 0.0482,
+      "maxMs": 1.6704
+    },
+    {
+      "name": "separate tiny solver",
+      "runs": 500,
+      "meanMs": 0.0536,
+      "maxMs": 0.5071
+    },
+    {
+      "name": "separate six solver",
+      "runs": 3,
+      "meanMs": 1.2787,
+      "maxMs": 1.5794
+    },
+    {
+      "name": "separate six reference",
+      "runs": 3,
+      "meanMs": 1530.3441,
+      "maxMs": 1563.0999
+    },
+    {
+      "name": "separate six sample",
+      "runs": 3,
+      "meanMs": 52.491,
+      "maxMs": 54.183
+    },
+    {
+      "name": "separate twelve plain",
+      "runs": 1,
+      "meanMs": 282.5485,
+      "maxMs": 282.5485
+    },
+    {
+      "name": "separate twelve grouped",
+      "runs": 1,
+      "meanMs": 0.6648,
+      "maxMs": 0.6648
+    },
+    {
+      "name": "separate twelve late tiers",
+      "runs": 1,
+      "meanMs": 281.1681,
+      "maxMs": 281.1681
+    }
+  ]
+}
